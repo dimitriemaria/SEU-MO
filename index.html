@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Minha Mandona 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink-1: #ffe5f0;
+      --bg-pink-2: #ffc2dc;
+      --bg-pink-3: #ff9ec7;
+      --pink-main: #ff4d94;
+      --pink-dark: #d81b60;
+      --pink-soft: #fff0f6;
+      --ribbon-color: #ff2a85;
+      --ribbon-light: #ff77b4;
+      --gold: #ffd700;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg-pink-1), var(--bg-pink-2) 55%, var(--bg-pink-3));
+      font-family: 'Quicksand', sans-serif;
+      color: #5c1936;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      padding-bottom: 60px;
+    }
+
+    /* Fundo com lacinhos flutuantes */
+    .bows-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-bow {
+      position: absolute;
+      top: -60px;
+      user-select: none;
+      animation: floatDown linear infinite;
+      opacity: 0.75;
+      filter: drop-shadow(0 4px 6px rgba(216, 27, 96, 0.2));
+    }
+
+    @keyframes floatDown {
+      0% {
+        transform: translateY(-60px) rotate(0deg) translateX(0);
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(20px);
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg) translateX(-15px);
+      }
+    }
+
+    /* Barra de Música no Topo */
+    .music-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 2px solid #ff85b8;
+      padding: 8px 14px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(216, 27, 96, 0.2);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, #ff4d94, #d81b60);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 8px rgba(216, 27, 96, 0.35);
+      transition: transform 0.2s;
+    }
+
+    .music-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .yt-link {
+      color: var(--pink-dark);
+      text-decoration: none;
+      font-size: 0.78rem;
+      border-left: 1px solid #ffb3d1;
+      padding-left: 8px;
+    }
+
+    .yt-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Container Principal */
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 75px 18px 40px;
+    }
+
+    /* Foto Polaroid que sobe para o topo */
+    .photo-wrapper {
+      width: 240px;
+      background: #ffffff;
+      padding: 12px 12px 26px;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(173, 20, 87, 0.28), 0 0 0 3px #ffc2dc;
+      text-align: center;
+      position: relative;
+      opacity: 0;
+      transform: translateY(180px) scale(0.2) rotate(-12deg);
+      pointer-events: none;
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      margin-bottom: 24px;
+      display: none;
+    }
+
+    .photo-wrapper.show {
+      display: block;
+    }
+
+    .photo-wrapper.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotate(-2deg);
+      pointer-events: auto;
+    }
+
+    .polaroid-bow {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.15));
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #ffd6e7, #ffeef6);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid #ffb3d1;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--pink-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .upload-photo-btn {
+      margin-top: 8px;
+      background: #ff4d94;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 77, 148, 0.35);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .upload-photo-btn:hover {
+      background: #d81b60;
+      transform: scale(1.05);
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
+      color: var(--pink-dark);
+      margin-top: 10px;
+    }
+
+    /* Área da Caixa de Presente */
+    .gift-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.8s ease;
+      margin: 20px 0;
+    }
+
+    .gift-section.opened-move {
+      transform: scale(0.78);
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tap-hint {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--pink-dark);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 34px;
+      box-shadow: 0 8px 20px rgba(216, 27, 96, 0.2);
+      border: 2px solid #ff85b8;
+      animation: pulseHint 1.6s infinite ease-in-out;
+      text-align: center;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .gift-box-container {
+      position: relative;
+      width: 210px;
+      height: 190px;
+      cursor: pointer;
+      perspective: 900px;
+      animation: wobbleBox 2.4s infinite ease-in-out;
+      user-select: none;
+    }
+
+    .gift-box-container.opened {
+      animation: none;
+      cursor: default;
+    }
+
+    @keyframes wobbleBox {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      15% { transform: rotate(-3deg) translateY(-6px); }
+      30% { transform: rotate(3deg) translateY(-6px); }
+      45% { transform: rotate(-2deg) translateY(-3px); }
+      60% { transform: rotate(2deg) translateY(-3px); }
+      75% { transform: rotate(0deg) translateY(0); }
+    }
+
+    /* Brilho mágico saindo de dentro da caixa */
+    .box-glow {
+      position: absolute;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%) scale(0);
+      width: 180px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(255, 182, 217, 0.6) 45%, transparent 75%);
+      border-radius: 50%;
+      z-index: 2;
+      transition: transform 0.8s ease;
+      pointer-events: none;
+    }
+
+    .gift-box-container.opened .box-glow {
+      transform: translateX(-50%) scale(1.7);
+    }
+
+    /* Tampa da Caixa */
+    .gift-lid {
+      position: absolute;
+      top: 0;
+      left: -8px;
+      width: 226px;
+      height: 48px;
+      background: linear-gradient(135deg, #ff66a3, #ff2a85);
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(173, 20, 87, 0.35);
+      z-index: 5;
+      transform-origin: left bottom;
+      transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.8s ease;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 100%;
+      background: linear-gradient(180deg, #fff0f6, #ffc2dc);
+    }
+
+    /* Laço 3D em cima da tampa */
+    .lid-bow {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .bow-loop {
+      width: 48px;
+      height: 36px;
+      border: 8px solid #fff0f6;
+      background: #ff85b8;
+      border-radius: 50% 50% 10% 50%;
+      box-shadow: 0 4px 10px rgba(173, 20, 87, 0.25);
+    }
+
+    .bow-loop.left {
+      transform: rotate(-22deg) translateX(6px);
+    }
+
+    .bow-loop.right {
+      border-radius: 50% 50% 50% 10%;
+      transform: rotate(22deg) translateX(-6px);
+    }
+
+    .bow-knot {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: #ffffff;
+      border: 3px solid #ff4d94;
+      border-radius: 50%;
+      z-index: 2;
+    }
+
+    .gift-box-container.opened .gift-lid {
+      transform: translate(-45px, -85px) rotate(-38deg);
+    }
+
+    /* Base da Caixa */
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 210px;
+      height: 146px;
+      background: linear-gradient(180deg, #ff4d94 0%, #d81b60 100%);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 20px 35px rgba(173, 20, 87, 0.35);
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffc2dc, #ff9ec7);
+    }
+
+    .gift-body::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+      width: 100%;
+      height: 34px;
+      background: linear-gradient(90deg, #ffc2dc, #fff0f6, #ffc2dc);
+      opacity: 0.92;
+    }
+
+    /* Carta Aberta */
+    .letter-card {
+      width: 100%;
+      max-width: 630px;
+      background: linear-gradient(180deg, #ffffff 0%, #fff5f9 100%);
+      border: 3px solid #ff85b8;
+      border-radius: 22px;
+      padding: 34px 28px 36px;
+      box-shadow: 0 22px 50px rgba(173, 20, 87, 0.25), inset 0 0 30px rgba(255, 194, 220, 0.45);
+      position: relative;
+      display: none;
+      opacity: 0;
+      transform: translateY(120px) scale(0.4);
+      transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease;
+      margin-top: 12px;
+    }
+
+    .letter-card.show {
+      display: block;
+    }
+
+    .letter-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-corner-bow {
+      position: absolute;
+      font-size: 1.9rem;
+      filter: drop-shadow(0 3px 6px rgba(216, 27, 96, 0.25));
+    }
+
+    .letter-corner-bow.tl { top: -16px; left: -12px; transform: rotate(-18deg); }
+    .letter-corner-bow.tr { top: -16px; right: -12px; transform: rotate(18deg); }
+    .letter-corner-bow.bl { bottom: -16px; left: -12px; transform: rotate(15deg); }
+    .letter-corner-bow.br { bottom: -16px; right: -12px; transform: rotate(-15deg); }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 22px;
+      border-bottom: 2px dashed #ffb3d1;
+      padding-bottom: 14px;
+    }
+
+    .letter-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.35rem;
+      color: var(--pink-dark);
+      letter-spacing: 0.5px;
+    }
+
+    .letter-body {
+      font-size: 1.04rem;
+      line-height: 1.78;
+      color: #4a152c;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .letter-signature {
+      margin-top: 24px;
+      text-align: right;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.85rem;
+      color: var(--pink-dark);
+      font-weight: 700;
+    }
+
+    .letter-date-badge {
+      display: inline-block;
+      margin-top: 14px;
+      background: #ffe0ed;
+      color: var(--pink-dark);
+      border: 1.5px solid #ff85b8;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    /* Partículas explosão ao abrir */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99;
+      font-size: 1.5rem;
+      animation: burstAnim 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstAnim {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(360deg);
+      }
+    }
+
+    /* Player oculto do YouTube */
+    #yt-player-container {
+      position: fixed;
+      bottom: 8px;
+      left: 8px;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    @media (max-width: 480px) {
+      .letter-card {
+        padding: 26px 18px 28px;
+      }
+      .letter-title {
+        font-size: 2rem;
+      }
+      .letter-body {
+        font-size: 0.96rem;
+      }
+      .photo-wrapper {
+        width: 210px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lacinhos flutuando no fundo -->
+  <div class="bows-bg" id="bowsBg"></div>
+
+  <!-- Barra de Música -->
+  <div class="music-bar">
+    <button class="music-btn" id="musicToggleBtn" title="Tocar / Pausar música">🎵</button>
+    <span id="musicStatus">Clique para tocar</span>
+    <a class="yt-link" href="https://youtu.be/BFBDfQ7liGo?si=wWOtFlCnvQXMHux4" target="_blank" rel="noopener">YouTube ↗</a>
+  </div>
+
+  <!-- Player YouTube -->
+  <div id="yt-player-container">
+    <div id="youtube-player"></div>
+  </div>
+
+  <main class="stage">
+    <!-- Foto que sai da caixa e vai para o topo -->
+    <div class="photo-wrapper" id="photoWrapper">
+      <div class="polaroid-bow">🎀</div>
+      <div class="photo-frame" id="photoFrame">
+        <!-- Se você colocar uma imagem chamada foto.jpg na mesma pasta do site no GitHub, ela aparece direto! -->
+        <img id="couplePhoto" src="foto.jpg" alt="Nossa Foto" onerror="this.style.display='none'; document.getElementById('photoPlaceholder').style.display='flex';">
+        <div class="photo-placeholder" id="photoPlaceholder" style="display: none;">
+          <span style="font-size: 2.3rem;">💑🎀</span>
+          <span>Nosso Momento Especial</span>
+          <button type="button" class="upload-photo-btn" onclick="document.getElementById('photoInput').click()">📸 Escolher nossa foto</button>
+        </div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" style="display: none;">
+      <div class="polaroid-caption">Você é o meu maior presente 💕</div>
+    </div>
+
+    <!-- Caixa de Presente no Centro -->
+    <section class="gift-section" id="giftSection">
+      <div class="tap-hint" id="tapHint">🎀 Toque no seu presente, Minha Mandona 🎁</div>
+
+      <div class="gift-box-container" id="giftBox" role="button" tabindex="0" aria-label="Abrir presente">
+        <div class="box-glow"></div>
+        <div class="gift-lid">
+          <div class="lid-bow">
+            <div class="bow-loop left"></div>
+            <div class="bow-knot"></div>
+            <div class="bow-loop right"></div>
+          </div>
+        </div>
+        <div class="gift-body"></div>
+      </div>
+    </section>
+
+    <!-- Carta Aberta que sai da caixa -->
+    <article class="letter-card" id="letterCard">
+      <span class="letter-corner-bow tl">🎀</span>
+      <span class="letter-corner-bow tr">🎀</span>
+      <span class="letter-corner-bow bl">🎀</span>
+      <span class="letter-corner-bow br">🎀</span>
+
+      <div class="letter-header">
+        <h1 class="letter-title">MINHA MANDONA,</h1>
+      </div>
+
+      <div class="letter-body">
+        <p>AMOR FIZ ESSE SITE SO PRA SER UMA CARTA ABERTA PRA VOCÊ AMOR DA MELHOR FORMA POSSIVEL, SO QUERO DIZER ATRAVES DESSE SITE PRIMCESA QUE NÃO SE PREOCUPA AMOR QUE VOCÊ NÃO VAI CONSEGUIR ME DAR UM PRESENTE AMOR.</p>
+
+        <p>FICA TRANQUILA MINHA PEQUENA PQ VOCÊ JÁ É MEU PRESENTE AMOR QUE EU ESPERAVA E TANTO QUIS, E TAMBÉM GANHEI VOCÊ UMA "BONECA" KKKKK NA VERDADE UMA CRIANCINHA QUE EU CUIDO TODOS OS DIAS POSSIVEIS MO, E ISSO QUE IMPORTA PRA MIM AMOR E VOCÊ COMIGO IMPORTA MAIS QUE UM PRESENTE MATERIAL AMOR E VOCÊ É O MEU PRESENTE E AINDA DIRIA NÃO PRECISO DE PRESENTE, POIS EU TENHO UM PRESENTE MAIS VALIOSO QUE QUALQUER UM QUE É VOCÊ AMOR.</p>
+
+        <p>EU TE AMO AMOR E FICA TRANQUILA AMOR, EU QUERO VOCÊ DE PRESENTE KAKAKAKAKA NA VERDADE TAMBÉM QUERO ESTÁ COM VOCÊ NO DIA, PQ NADA MELHOR QUE ESTÁ EM UM DIA ESPECIAL COM O AMOR DA MINHA VIDA E TÃO ESPECIAL PRA MIM AMOR.</p>
+
+        <p>EU TE AMO AMOR, EU JÁ TENHO VOCÊ COMO PRESENTE PRA MIM AMOR E VOCÊ O QUE MAIS ME IMPORTO E QUERO DO MEU LADO NESSE DIA 16|12.</p>
+      </div>
+
+      <div style="text-align: center;">
+        <span class="letter-date-badge">🎀 16 | 12 • Para sempre nós dois 💕</span>
+      </div>
+
+      <div class="letter-signature">
+        ASS: LUIZ DIMITRI
+      </div>
+    </article>
+  </main>
+
+  <script>
+    // 1. Criar lacinhos rosas flutuantes no fundo
+    const bowsBg = document.getElementById('bowsBg');
+    const bowIcons = ['🎀', '🩷', '🎀', '🌸', '🎀', '💕'];
+    for (let i = 0; i < 28; i++) {
+      const bow = document.createElement('div');
+      bow.className = 'floating-bow';
+      bow.textContent = bowIcons[i % bowIcons.length];
+      bow.style.left = Math.random() * 100 + 'vw';
+      bow.style.fontSize = (18 + Math.random() * 20) + 'px';
+      bow.style.animationDuration = (9 + Math.random() * 11) + 's';
+      bow.style.animationDelay = (-Math.random() * 15) + 's';
+      bowsBg.appendChild(bow);
+    }
+
+    // 2. Carregar API do YouTube para tocar automaticamente ao clicar no site/presente
+    let player;
+    let isPlaying = false;
+    let userClickedToPlay = false;
+
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('youtube-player', {
+        height: '1',
+        width: '1',
+        videoId: 'BFBDfQ7liGo',
+        playerVars: {
+          autoplay: 1,
+          loop: 1,
+          playlist: 'BFBDfQ7liGo',
+          controls: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: (event) => {
+            if (userClickedToPlay) {
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            const btn = document.getElementById('musicToggleBtn');
+            const status = document.getElementById('musicStatus');
+            if (event.data === YT.PlayerState.PLAYING) {
+              isPlaying = true;
+              btn.textContent = '⏸️';
+              status.textContent = 'Tocando nossa música 🎶';
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isPlaying = false;
+              btn.textContent = '▶️';
+              status.textContent = 'Música pausada';
+            }
+          }
+        }
+      });
+    }
+
+    function startMusic() {
+      userClickedToPlay = true;
+      if (player && typeof player.playVideo === 'function') {
+        player.unMute();
+        player.setVolume(100);
+        player.playVideo();
+      }
+    }
+
+    // Tocar automaticamente no primeiro clique em qualquer lugar da página
+    document.addEventListener('click', function autoStartOnce() {
+      startMusic();
+      document.removeEventListener('click', autoStartOnce);
+    }, { once: true });
+
+    document.getElementById('musicToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!player || typeof player.playVideo !== 'function') return;
+      if (isPlaying) {
+        player.pauseVideo();
+      } else {
+        startMusic();
+      }
+    });
+
+    // 3. Permitir selecionar foto pelo celular/PC também
+    const photoInput = document.getElementById('photoInput');
+    const couplePhoto = document.getElementById('couplePhoto');
+    const photoPlaceholder = document.getElementById('photoPlaceholder');
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        couplePhoto.src = ev.target.result;
+        couplePhoto.style.display = 'block';
+        photoPlaceholder.style.display = 'none';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 4. Explosão de lacinhos e corações ao abrir a caixa
+    function createBurst(x, y) {
+      const emojis = ['🎀', '💖', '💕', '✨', '🌸', '🩷'];
+      for (let i = 0; i < 26; i++) {
+        const p = document.createElement('div');
+        p.className = 'burst-particle';
+        p.textContent = emojis[i % emojis.length];
+        p.style.left = x + 'px';
+        p.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 26;
+        const dist = 90 + Math.random() * 160;
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--ty', (Math.sin(angle) * dist - 60) + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1450);
+      }
+    }
+
+    // 5. Sequência de abertura da caixa:
+    // Clique -> Abre tampa -> Sai foto e vai para cima -> Sai carta aberta
+    const giftBox = document.getElementById('giftBox');
+    const giftSection = document.getElementById('giftSection');
+    const tapHint = document.getElementById('tapHint');
+    const photoWrapper = document.getElementById('photoWrapper');
+    const letterCard = document.getElementById('letterCard');
+    let isOpened = false;
+
+    function openGiftBox() {
+      startMusic();
+      if (isOpened) return;
+      isOpened = true;
+
+      const rect = giftBox.getBoundingClientRect();
+      createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+
+      giftBox.classList.add('opened');
+      tapHint.textContent = '✨ Surpresa aberta com amor! 🎀';
+
+      // Passo 1: Foto sai da caixa e vai para o topo da tela
+      setTimeout(() => {
+        photoWrapper.classList.add('show');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            photoWrapper.classList.add('revealed');
+          });
+        });
+      }, 650);
+
+      // Passo 2: Caixa dá espaço e a carta aberta sai de dentro dela
+      setTimeout(() => {
+        giftSection.classList.add('opened-move');
+        letterCard.classList.add('show');
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            letterCard.classList.add('revealed');
+          });
+        });
+      }, 1550);
+    }
+
+    giftBox.addEventListener('click', openGiftBox);
+    giftBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGiftBox();
+      }
+    });
+  </script>
+</body>
+</html>
